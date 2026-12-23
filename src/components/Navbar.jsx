@@ -3,6 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { NAV, BRAND, waLink } from '../data/content.js';
 import { scrollToId } from '../lib/gsap.js';
 
+/* the logo file sits in the public folder */
+const LOGO = '/dreamz-logo.png.webp';
+
 /* Links that open their own page. Everything else in NAV scrolls to its section on the home page. */
 const PAGES = {
   about: '/about', services: '/services', divisions: '/services', shows: '/events', events: '/events',
@@ -128,7 +131,9 @@ export default function Navbar({ show = true }) {
       <style>{CSS}</style>
       <button type="button" className="nv-shade" tabIndex={-1} aria-hidden="true" onClick={() => setOpen(false)} />
       <div className="nv-bar">
-        <a className="nv-logo" href="/" aria-label="Dreamz Production House, home"><b>Dreamz</b> <span>Production House</span></a>
+        <a className="nv-logo" href="/" aria-label="Dreamz Production House, home">
+          <img src={LOGO} alt="Dreamz Production House" width="1020" height="264" decoding="async" />
+        </a>
         <button type="button" className="nv-toggle" ref={toggle} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="nv-menu">
           <span>{open ? 'Close' : 'Menu'}</span><i aria-hidden="true" />
         </button>
@@ -151,8 +156,8 @@ export default function Navbar({ show = true }) {
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap');
-.nv{--e:cubic-bezier(.6,0,.2,1);--p:clamp(18px,3.4vw,56px);--h:80px;position:fixed;inset:0 0 auto;z-index:120;color:#fff;font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.3;-webkit-font-smoothing:antialiased;transition:transform .45s var(--e),opacity .5s}
-.nv.solid{--h:66px}
+.nv{--e:cubic-bezier(.6,0,.2,1);--p:clamp(18px,3.4vw,56px);--h:96px;--logo:72px;position:fixed;inset:0 0 auto;z-index:120;color:#fff;font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.3;-webkit-font-smoothing:antialiased;transition:transform .45s var(--e),opacity .5s}
+.nv.solid{--h:78px;--logo:60px}
 .nv *{box-sizing:border-box}
 .nv ul{list-style:none;margin:0;padding:0}
 .nv a{color:inherit;text-decoration:none}
@@ -165,9 +170,8 @@ const CSS = `
 .nv-bar{position:relative;z-index:3;height:var(--h);padding:0 var(--p);display:flex;align-items:center;justify-content:space-between;gap:32px;transition:height .4s var(--e),background-color .3s}
 .nv.solid .nv-bar{background:#000}
 .nv.solid:not(.open) .nv-bar{box-shadow:0 1px 0 rgba(255,255,255,.18)}
-.nv-logo{padding:10px 0;font-size:22px;letter-spacing:-.025em;white-space:nowrap}
-.nv-logo b{font-weight:850;font-stretch:118%}
-.nv-logo span{font-weight:500;font-stretch:80%}
+.nv-logo{padding:8px 0;font-size:22px;letter-spacing:-.025em;white-space:nowrap}
+.nv-logo img{display:block;height:var(--logo);width:auto;max-width:min(280px,42vw);object-fit:contain;transition:height .4s var(--e)}
 
 .nv-toggle{display:flex;align-items:center;gap:14px;min-height:46px}
 .nv .nv-toggle{font-weight:600}
@@ -193,8 +197,9 @@ const CSS = `
 
 /* phone and tablet: short list under the bar, with the social icons */
 @media (max-width:959px){
-  .nv,.nv.solid{--h:64px}
+  .nv,.nv.solid{--h:66px;--logo:44px}
   .nv-logo{font-size:19px}
+  .nv-logo img{max-width:none}
   .nv-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .nv .nv-toggle{width:44px;height:44px;min-height:0;justify-content:center;margin-right:-8px}
   .nv-toggle i{width:27px}
